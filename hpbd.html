@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúc mừng sinh nhật cô Xuân</title>
+<style>
+  body {
+    margin: 0;
+    background: #1a1a1a;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  /* Hộp quà lập phương với nơ */
+  #gift {
+    width: 120px;
+    height: 120px;
+    background: red;
+    border-radius: 8px;
+    position: relative;
+    cursor: pointer;
+    animation: shake 0.6s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+  #gift::before, #gift::after {
+    content: "";
+    position: absolute;
+    background: gold;
+  }
+  #gift::before {
+    width: 100%;
+    height: 15px;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+  }
+  #gift::after {
+    width: 15px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+  }
+
+  @keyframes shake {
+    0%,100% { transform: rotate(0deg); }
+    25% { transform: rotate(5deg); }
+    75% { transform: rotate(-5deg); }
+  }
+
+  #intro {
+    margin-top: 20px;
+    font-size: 1.2em;
+  }
+
+  #message1 {
+    margin-top: 20px;
+    font-size: 1.5em;
+    opacity: 0;
+  }
+
+  /* Thiệp sinh nhật đẹp */
+  #card {
+    width: 220px;
+    height: 140px;
+    background: linear-gradient(135deg, #ffe1f2, #ffd1a9);
+    border-radius: 12px;
+    margin-top: 15px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    position: relative;
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #333;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  #card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+  }
+  #card::before {
+    content: "🎀";
+    position: absolute;
+    top: 10px;
+    font-size: 1.8em;
+  }
+
+  #hint {
+    margin-top: 10px;
+    font-size: 1em;
+    opacity: 0;
+  }
+
+  #message2 {
+    margin-top: 20px;
+    font-size: 1.2em;
+    opacity: 0;
+  }
+
+  /* Trái tim bay */
+  .floating-heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(-45deg);
+    animation: floatUp 3s forwards;
+  }
+  .floating-heart::before, .floating-heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+  }
+  .floating-heart::before { top: -10px; left: 0; }
+  .floating-heart::after { top: 0; left: 10px; }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+    100% { transform: translateY(-300px) rotate(-45deg); opacity: 0; }
+  }
+
+  /* Pháo hoa */
+  .firework {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="gift"></div>
+<div id="intro">Cô Xuân chạm vào hộp quà để nhận món quà nhỏ của con nhé!</div>
+<div id="message1">Linzy chúc mừng sinh nhật cô Xuân!</div>
+<div id="card">Chạm để mở thiệp</div>
+<div id="hint">Cô Xuân chạm tay vào thiệp để đọc nhé ạ!</div>
+<div id="message2">
+  Con chúc cô Xuân luôn luôn xinh đẹp, vui tươi và mạnh khỏe. Cảm ơn cô đã dạy con những bài học tiếng anh thật hay, dạy con thuyết trình, tô màu, nhớ chữ và luôn chăm sóc con mỗi ngày. Con yêu cô nhiều lắm ạ!
+</div>
+
+<script>
+const gift = document.getElementById('gift');
+const intro = document.getElementById('intro');
+const message1 = document.getElementById('message1');
+const card = document.getElementById('card');
+const hint = document.getElementById('hint');
+const message2 = document.getElementById('message2');
+
+// Pháo hoa liên tục
+function launchFireworks(){
+  const fw = document.createElement('div');
+  fw.className = 'firework';
+  fw.style.width = fw.style.height = Math.random()*10+5+'px';
+  fw.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+  fw.style.top = Math.random()*window.innerHeight+'px';
+  fw.style.left = Math.random()*window.innerWidth+'px';
+  document.body.appendChild(fw);
+  setTimeout(()=>fw.remove(),2000);
+}
+let fireworkInterval;
+
+// Trái tim bay liên tục
+function launchHearts(){
+  const heart = document.createElement('div');
+  heart.className = 'floating-heart';
+  heart.style.left = 50 + Math.random()*60 -30 + '%';
+  heart.style.top = 80 + Math.random()*10 -5 + '%';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),3000);
+}
+let heartInterval;
+
+// Click hộp quà -> mở quà + pháo hoa liên tục
+gift.addEventListener('click', () => {
+  gift.style.display = 'none';
+  intro.style.display = 'none';
+  message1.style.opacity = 1;
+  card.style.display = 'flex';
+  hint.style.opacity = 1;
+
+  fireworkInterval = setInterval(launchFireworks, 200); // pháo hoa liên tục
+});
+
+// Click thiệp -> mở lời chúc + trái tim bay liên tục
+card.addEventListener('click', () => {
+  card.style.display = 'none';
+  hint.style.opacity = 0;
+  message2.style.opacity = 1;
+
+  heartInterval = setInterval(launchHearts, 300); // trái tim bay liên tục
+});
+</script>
+
+</body>
+</html>
